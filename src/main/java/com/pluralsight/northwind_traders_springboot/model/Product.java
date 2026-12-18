@@ -12,10 +12,18 @@ public class Product {
     // Primary key, the database picks the number
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ProductID")
     private Long productId;
 
+    // Map each field to the real Northwind column name
+    @Column(name = "ProductName")
     private String name;
+
+    // Northwind stores the category as a number (CategoryID)
+    @Column(name = "CategoryID")
     private String category;
+
+    @Column(name = "UnitPrice")
     private BigDecimal price;
 
     // Empty constructor, JPA needs this
