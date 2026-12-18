@@ -57,4 +57,10 @@ public class ProductController {
         }
         return ResponseEntity.notFound().build();
     }
+
+    // GET /api/products/search/name/{name} -> products whose name contains the text
+    @GetMapping("/search/name/{name}")
+    public ResponseEntity<List<Product>> searchByName(@PathVariable String name) {
+        return ResponseEntity.ok(productService.searchByName(name));
+    }
 }

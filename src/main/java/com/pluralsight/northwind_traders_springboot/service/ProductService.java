@@ -51,4 +51,9 @@ public class ProductService {
         productRepository.deleteById(id);
         return true;
     }
+
+    // Search products by name, asks the repository to do the work
+    public List<Product> searchByName(String name) {
+        return productRepository.findByNameContainingIgnoreCase(name);
+    }
 }
