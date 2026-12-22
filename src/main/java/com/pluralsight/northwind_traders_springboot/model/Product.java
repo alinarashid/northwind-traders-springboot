@@ -19,15 +19,23 @@ public class Product {
     @Column(name = "ProductName")
     private String name;
 
-    // Northwind stores the category as a number (CategoryID)
-    @Column(name = "CategoryID")
-    private String category;
+    // CategoryID in products links to CategoryID in categories (like ON in SQL)
+    @ManyToOne
+    @JoinColumn(name = "CategoryID")
+    private Category category;
 
     @Column(name = "UnitPrice")
     private BigDecimal price;
 
     // Empty constructor, JPA needs this
     public Product() {
+    }
+
+    // Takes a Category object instead of a String
+    public Product(String name, Category category, BigDecimal price) {
+        this.name = name;
+        this.category = category;
+        this.price = price;
     }
 
     public Long getProductId() {
@@ -46,11 +54,13 @@ public class Product {
         this.name = name;
     }
 
-    public String getCategory() {
+    // Returns the whole Category object
+    public Category getCategory() {
         return category;
     }
 
-    public void setCategory(String category) {
+    // Takes a Category object
+    public void setCategory(Category category) {
         this.category = category;
     }
 
