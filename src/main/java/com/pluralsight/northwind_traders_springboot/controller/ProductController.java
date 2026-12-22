@@ -64,9 +64,9 @@ public class ProductController {
         return ResponseEntity.ok(productService.searchByName(name));
     }
 
-    // GET /api/products/search/category/{category} -> products in that category
-    @GetMapping("/search/category/{category}")
-    public ResponseEntity<List<Product>> searchByCategory(@PathVariable String category) {
-        return ResponseEntity.ok(productService.searchByCategory(category));
+    // GET /api/products/search/category/{categoryName} -> products in that category
+    @GetMapping("/search/category/{categoryName}")
+    public ResponseEntity<List<Product>> searchByCategory(@PathVariable String categoryName) {
+        return ResponseEntity.ok(productService.searchByCategory(categoryName));
     }
 }
