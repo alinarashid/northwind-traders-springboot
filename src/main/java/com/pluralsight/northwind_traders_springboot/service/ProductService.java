@@ -38,6 +38,7 @@ public class ProductService {
         return productRepository.findById(id).map(existing -> {
             existing.setName(updatedProduct.getName());
             existing.setCategory(updatedProduct.getCategory());
+            existing.setSupplier(updatedProduct.getSupplier());
             existing.setPrice(updatedProduct.getPrice());
             return productRepository.save(existing);
         });
