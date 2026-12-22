@@ -16,4 +16,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     // Goes into the product's category, then matches its name, ignoring caps (uses the join)
     List<Product> findByCategoryCategoryNameIgnoreCase(String categoryName);
+
+    // Goes into the product's supplier, then matches company names that contain the text, ignoring caps (uses the join)
+    List<Product> findBySupplierCompanyNameContainingIgnoreCase(String companyName);
 }
