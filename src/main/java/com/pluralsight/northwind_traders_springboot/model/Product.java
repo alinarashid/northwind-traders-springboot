@@ -24,6 +24,12 @@ public class Product {
     @JoinColumn(name = "CategoryID")
     private Category category;
 
+    // Many products come from one supplier
+    // SupplierID in products links to SupplierID in suppliers (like ON in SQL)
+    @ManyToOne
+    @JoinColumn(name = "SupplierID")
+    private Supplier supplier;
+
     @Column(name = "UnitPrice")
     private BigDecimal price;
 
@@ -62,6 +68,16 @@ public class Product {
     // Takes a Category object
     public void setCategory(Category category) {
         this.category = category;
+    }
+
+    // Returns the whole Supplier object
+    public Supplier getSupplier() {
+        return supplier;
+    }
+
+    // Takes a Supplier object
+    public void setSupplier(Supplier supplier) {
+        this.supplier = supplier;
     }
 
     public BigDecimal getPrice() {
