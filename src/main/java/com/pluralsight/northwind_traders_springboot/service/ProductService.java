@@ -57,8 +57,8 @@ public class ProductService {
         return productRepository.findByNameContainingIgnoreCase(name);
     }
 
-    // Search products by category, asks the repository to do the work
-    public List<Product> searchByCategory(String category) {
-        return productRepository.findByCategory(category);
+    // Search products by categoryName, asks the repository to do the work
+    public List<Product> searchByCategory(String categoryName) {
+        return productRepository.findByCategoryCategoryNameIgnoreCase(categoryName);
     }
 }
