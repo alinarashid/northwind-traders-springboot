@@ -14,6 +14,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     // Spring writes the SQL from this name: name contains the text, ignoring caps
     List<Product> findByNameContainingIgnoreCase(String name);
 
-    // Exact match on category (Northwind stores a number like "1")
-    List<Product> findByCategory(String category);
+    // Goes into the product's category, then matches its name, ignoring caps (uses the join)
+    List<Product> findByCategoryCategoryNameIgnoreCase(String categoryName);
 }
