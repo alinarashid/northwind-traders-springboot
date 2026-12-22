@@ -30,12 +30,6 @@ public class Product {
     public Product() {
     }
 
-    public Product(String name, String category, BigDecimal price) {
-        this.name = name;
-        this.category = category;
-        this.price = price;
-    }
-
     public Long getProductId() {
         return productId;
     }
